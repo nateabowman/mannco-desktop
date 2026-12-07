@@ -1,0 +1,32 @@
+Window.SetBackgroundTopColor(0.141, 0.137, 0.129);
+Window.SetBackgroundBottomColor(0.173, 0.169, 0.157);
+sw = Window.GetWidth(); sh = Window.GetHeight();
+logo = Image("logo.png");
+if (logo.GetWidth() > sw * 0.8) logo = logo.Scale(sw * 0.8, logo.GetHeight() * sw * 0.8 / logo.GetWidth());
+logoSprite = Sprite(logo);
+logoSprite.SetPosition(Window.GetX() + (sw - logo.GetWidth()) / 2, Window.GetY() + sh / 2 - 100, 1);
+track = Image("track.png"); fill = Image("fill.png");
+trackSprite = Sprite(track); fillSprite = Sprite();
+x = Window.GetX() + (sw - track.GetWidth()) / 2; y = Window.GetY() + sh / 2 + 100;
+trackSprite.SetPosition(x,y,1); fillSprite.SetPosition(x,y,2);
+fun progress(duration, fraction) {
+    w = Math.Int(fill.GetWidth() * fraction);
+    if (w > 0) fillSprite.SetImage(fill.Crop(0,0,w,fill.GetHeight()));
+}
+Plymouth.SetBootProgressFunction(progress);
+prompt = Sprite(); bullets = [];
+fun password(text,count) {
+    image = Image.Text(text,0.945,0.902,0.808); prompt.SetImage(image);
+    prompt.SetPosition(Window.GetX()+(sw-image.GetWidth())/2,y+35,3); prompt.SetOpacity(1);
+    for (i=0;bullets[i];i++) bullets[i].SetOpacity(0);
+    for (i=0;i<count;i++) {
+        if (!bullets[i]) bullets[i] = Sprite(Image("bullet.png"));
+        bullets[i].SetPosition(Window.GetX()+sw/2-count*8+i*16,y+75,3);bullets[i].SetOpacity(1);
+    }
+}
+Plymouth.SetDisplayPasswordFunction(password);
+fun normal() { prompt.SetOpacity(0); for(i=0;bullets[i];i++) bullets[i].SetOpacity(0); }
+Plymouth.SetDisplayNormalFunction(normal);
+message = Sprite();
+fun display(text) { image=Image.Text(text,0.945,0.902,0.808);message.SetImage(image);message.SetPosition(Window.GetX()+(sw-image.GetWidth())/2,y+120,3); }
+Plymouth.SetMessageFunction(display);

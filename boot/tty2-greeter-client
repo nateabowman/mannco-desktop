@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# greetd may attach child stdout to the VT. Record QML errors for diagnosis.
+mkdir -p "${XDG_STATE_HOME:?}"
+exec /usr/bin/qs -p /usr/local/share/mannco-tty2/shell/greeter.qml >>"$XDG_STATE_HOME/greeter-client.log" 2>&1

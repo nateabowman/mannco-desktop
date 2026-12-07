@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Validated window operations; preserves compositor mode and original restore metadata.
+set -euo pipefail
+exec python3 "$(dirname "$(readlink -f "$0")")/window-ops.py" "$@"

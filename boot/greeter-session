@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Use the laptop's existing DRM greeter compositor with the Mann Co. UI.
+# A private runtime and bus keep the greeter separate from the user session.
+export XDG_RUNTIME_DIR="/tmp/mannco-greeter-$(id -u)"
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
+export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/config"
+export XDG_STATE_HOME="$XDG_RUNTIME_DIR/state"
+unset WAYLAND_DISPLAY DISPLAY HYPRLAND_INSTANCE_SIGNATURE
+export MANNCO_GREETER=1
+export MANNCO_KDE_AVAILABLE=0
+if [[ -x /usr/bin/startplasma-wayland && -x /usr/lib/plasma-dbus-run-session-if-needed ]]; then
+    export MANNCO_KDE_AVAILABLE=1
+fi
+export MANNCO_ASSET_DIR=/usr/share/mannco/tf2-local
+export GREETER_BIN=/usr/libexec/mannco-greeter-client
+export WLR_LOG=error
+exec /usr/bin/dbus-run-session -- /usr/bin/noctalia-greeter-compositor

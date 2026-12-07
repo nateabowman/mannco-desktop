@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export XDG_RUNTIME_DIR="/tmp/overwatch-tty2-greeter-$(id -u)"
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
+export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/config"
+export XDG_STATE_HOME="$XDG_RUNTIME_DIR/state"
+export NOCTALIA_GREETER_STATE_DIR=/var/lib/overwatch-tty2-greeter
+export GREETER_BIN=/usr/bin/noctalia-greeter
+export WLR_LOG=error
+unset WAYLAND_DISPLAY DISPLAY HYPRLAND_INSTANCE_SIGNATURE DBUS_SESSION_BUS_ADDRESS MANNCO_TTY2 MANNCO_GREETER
+exec /usr/bin/dbus-run-session -- /usr/bin/noctalia-greeter-compositor

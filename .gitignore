@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+# Never place locally extracted Valve content in this repository.
+tf2-local/
+
+# Generated local verification and machine state
+*.log
+docs/**/*.json
+docs/*.json
+docs/hud-backup.txt
+docs/installed/instances.txt
+docs/**/*.png
+docs/*.png

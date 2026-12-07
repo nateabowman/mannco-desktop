@@ -1,0 +1,32 @@
+# Disposable VM acceptance
+
+These scripts operate an offline QEMU guest, with no host filesystem share. The native test refuses to run unless `/proc/cmdline` identifies the disposable guest. Power operations, PAM, clipboard data and installation changes occur inside that guest.
+
+Supply an Arch/Hyprland baseline directory containing `vmlinuz`, `initramfs.cpio.zst`, and its extracted `root/` tree. The baseline needs Quickshell 0.3.1, Lua Hyprland, QtTest, PAM, greetd, systemd, seatd, grim, wl-clipboard and Kitty. The disposable root/demo accounts use `Wardogs-Disposable-Guest-Only`; never give production accounts this password. This fixture is not a distributable desktop image.
+
+```bash
+python3 tests/vm/driver.py /path/to/baseline /tmp/mannco-vm --systemd
+```
+
+The runner uses TCG, virtio graphics, a serial request channel, a separate result disk and no network. It appends the current checkout to the baseline initramfs. Optional command dependencies come from local installed files. Missing libraries copied from an optimized host can fault under TCG; use standard Arch builds of ACL, wlroots, GTK/libadwaita/Graphene and WirePlumber/libwireplumber where needed. Put standard Arch package archives in the work directory's `packages/` directory when local binaries require CPU features TCG does not implement. Each new run replaces the disposable root; `results.img` persists.
+
+From another terminal, after `ready` appears:
+
+```bash
+python3 tests/vm/request.py /tmp/mannco-vm '{"exec":["bash","-lc","seatd -g video >/results/seatd.log 2>&1 &"],"timeout":20}'
+python3 tests/vm/request.py /tmp/mannco-vm '{"exec":["python3","/opt/mannco/tests/vm/native.py"],"timeout":1800}'
+python3 tests/vm/request.py /tmp/mannco-vm '{"exec":["python3","/opt/mannco/tests/validate.py"],"cwd":"/opt/mannco","timeout":300}'
+python3 tests/vm/request.py /tmp/mannco-vm '{"exec":["python3","/opt/mannco/tests/preview.py"],"env":{"MANNCO_VM_MODE":"1"},"timeout":1800}'
+```
+
+Run graphical suites sequentially. Let their compositor exit before starting another DRM compositor. Native checks inject probe and mouse/input hooks only into a private copy. They use real helpers, real application windows and real `pam_unix`; there is no native unlock bypass. `MANNCO_VM_PHASE=controls` selects the control checks; `workflows`, `apps` and `clipboard` select narrower native paths. The standalone `security.py` tests the existing native shell. After `greeter.py`, `window_actions.py`, `audio.py`, `capture.py`, `idle.py` and `extras.py` operate the regular-user guest desktop. `MANNCO_VM_DEBUG=1` leaves processes alive for diagnosis after a failure. Software rendering and 12 Hz virtual outputs keep TCG responsive. Private copies extend window-helper, command and application-startup budgets; production deadlines stay unchanged. Read-only Hyprland queries may retry after a TCG IPC timeout. The preview command adapter uses the documented Hyprland Unix socket protocol with a longer read deadline; the standalone regular-user window suite uses the installed hyprctl binary. `MANNCO_PREVIEW_PHASE=windows` resumes the window/layout part of the preview while preserving earlier passing checks; retain its diagnostic log as well. `layouts` resumes only the display and screenshot matrix, retaining passing checks from earlier phases. `final` also reuses valid existing PNGs and captures the unfinished tail of the matrix; it verifies every retained image can be decoded. Capture deadlines in this mode accommodate TCG readback. The screenshot suite loads the production key bindings and presses Print / Super Shift S using kernel input. The screenshot suite requires an authenticated, unlocked user session; the idle suite uses real kernel keyboard events and PAM to unlock after its wake check. The preview suite uses a command firewall, protocol fixtures and a test-only lock release; its authentication results must not be mistaken for PAM acceptance.
+
+For real suspend/reboot/shutdown, use a fresh systemd guest for each action. Set `MANNCO_VM_POWER_MODE` to `suspend`, `reboot` or `shutdown` when launching `native.py`. Suspend arms the guest RTC and verifies secure lock after wake. Reboot and shutdown click the confirmation UI and stop the guest. Review the serial kernel completion message as well as the UI checks. The login suite is `greeter.py`: it installs the guest system files, uses the production unprivileged greeter wrapper and attempts the production UWSM session command with real greetd/PAM.
+
+The preview phase `clipboard` retains previous passing results and recaptures only the three palette clipboard panels, asserting the worker error appears once. It requires an existing completed matrix for a complete visual report. `export_visuals.py /path/to/exported/screenshots /path/to/output` can build the review artifacts on the host from already exported guest images.
+
+`audio.py` starts real PipeWire/WirePlumber and creates virtual devices when needed. `extras.py` checks physical-key bindings through kernel input, file search, taskbar preferences, sounds, and unavailable-network feedback. Its private network-helper copy adds a five-second delay to make cancellation and immediate retry deterministic under TCG; the original helper is restored in `finally`. `MANNCO_VM_PHASE=network` repeats just those network checks. `media_duplicates.py` creates two MPRIS instances with identical display names and long track titles, then uses real Qt pointer events to select, play, advance and pause each one separately.
+
+`request.py` can read guest files into host artifacts. `upload.py` transfers updates over serial. After a stopped guest, `debugfs` can read `results.img` without mounting it. To stop the runner cleanly, create the work directory's `stop` file. Delete that marker before another run. After the screenshot matrix finishes, `export_visuals.py` creates compressed PNGs, labelled contact sheets and an archive for visual review.
+
+Virtual outputs and protocol fixtures cover layout, state transitions and failures. They do not establish physical Wi-Fi/Bluetooth pairing, battery behavior, panel brightness, audio hardware routing or a Limine/Plymouth firmware boot. Private greetd protocol fixtures allow a longer timer/socket deadline under TCG; production authentication has no such test hook. Avoid reloading private QtTest probes into an existing shell: restart the owned test shell first. See the dated verification report for observed results and unresolved checks.

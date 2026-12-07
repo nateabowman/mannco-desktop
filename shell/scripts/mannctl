@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+here=$(dirname "$(readlink -f "$0")")
+repo=$(dirname "$(dirname "$here")")
+if [[ -f "$config/quickshell/mannco/shell.qml" ]]; then shellqs=(qs -c mannco); else shellqs=(qs -p "$here/.."); fi
+ipc() { "${shellqs[@]}" ipc call mannco "$@"; }
+case "${1:-status}" in
+ start)
+   for other in overwatch wardogs; do
+     if qs -c "$other" ipc call shell state >/dev/null 2>&1; then
+       echo "$other is active. Use explicit activation to switch." >&2; exit 1
+     fi
+   done
+   for proc in waybar mako dunst noctalia plasmashell; do
+     if [[ ${MANNCO_TTY2:-0} == 1 ]]; then
+       # A Plasma session on tty1 must not block the separate tty2 desktop.
+       for pid in $(pgrep -u "$(id -u)" -x "$proc" || true); do
+         if python3 - "$pid" <<'PY'
+import os, sys
+from pathlib import Path
+try:
+    env = Path('/proc/' + sys.argv[1] + '/environ').read_bytes().split(b'\0')
+    session = os.environ.get('XDG_SESSION_ID', '')
+    same = bool(session) and ('XDG_SESSION_ID=' + session).encode() in env
+except OSError:
+    same = False
+sys.exit(0 if same else 1)
+PY
+         then echo "Competing desktop process in this session: $proc" >&2; exit 1; fi
+       done
+     elif pgrep -x "$proc" >/dev/null; then echo "Competing desktop process: $proc" >&2; exit 1; fi
+   done
+   "${shellqs[@]}" -n -d ;;
+ stop) "${shellqs[@]}" kill ;;
+ status) "${shellqs[@]}" list ;;
+ lock) ipc lock ;;
+ close) ipc close ;;
+ work) case "${2:-toggle}" in on) ipc stealth true;; off) ipc stealth false;; toggle) ipc toggleStealth;; *) echo 'Use work on|off|toggle' >&2; exit 2;; esac ;;
+ caffeine) ipc caffeine ;;
+ palette) ipc preference appearance palette "\"${2:-neutral}\"" ;;
+ diagnostics) ipc diagnostics ;;
+ activate|rollback)
+   if [[ ! -f "$repo/manage.py" && -f "$config/mannco/source-checkout" ]]; then repo=$(cat "$config/mannco/source-checkout"); fi
+   if [[ ! -f "$repo/manage.py" ]]; then echo 'Run activation or rollback from the source checkout: python3 manage.py COMMAND --apply' >&2; exit 1; fi
+   python3 "$repo/manage.py" "$1" "${@:2}" ;;
+ launcher|control|settings|notifications|session|engineer|overview|switcher|diagnostics-panel) ipc toggle "${1/diagnostics-panel/diagnostics}" ;;
+ brightness-up) ipc brightnessUp ;;
+ brightness-down) ipc brightnessDown ;;
+ emoji|clipboard) ipc toggle "$1" ;;
+ screenshot-region) ipc screenshotRegion ;;
+ screenshot-full) ipc screenshotFull ;;
+ wallpaper) ipc wallpaperNext ;;
+ wallpaper-prev) ipc wallpaperPrev ;;
+ media) ipc radio "${2:-toggle}" ;;
+ volume-up) ipc volumeUp ;;
+ volume-down) ipc volumeDown ;;
+ volume-mute) ipc volumeMute ;;
+ mic-mute) ipc micMute ;;
+ *) echo 'mannctl start|stop|status|launcher|overview|engineer|settings|notifications|session|close|lock|work on/off|palette neutral/RED/BLU|diagnostics|activate|rollback' >&2; exit 2 ;;
+esac

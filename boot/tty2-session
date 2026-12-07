@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export XDG_CONFIG_HOME="$HOME/.config/mannco-tty2"
+export MANNCO_TTY2=1
+export MANNCO_TEAM_DIR=/run/mannco-tty2-teams
+export XDG_CURRENT_DESKTOP=Hyprland
+export XDG_SESSION_DESKTOP=Hyprland
+export XDG_SESSION_TYPE=wayland
+unset WAYLAND_DISPLAY DISPLAY HYPRLAND_INSTANCE_SIGNATURE DBUS_SESSION_BUS_ADDRESS
+if [[ ! -f "$XDG_CONFIG_HOME/hypr/hyprland.lua" ]]; then
+    echo 'Run install-tty2.sh as this user before logging in.' >&2
+    exit 1
+fi
+exec /usr/bin/dbus-run-session -- /usr/bin/start-hyprland

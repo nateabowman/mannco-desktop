@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MANN CO. Employee Startup
+Description=Original industrial startup with real boot progress
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mannco
+ScriptFile=/usr/share/plymouth/themes/mannco/mannco.script

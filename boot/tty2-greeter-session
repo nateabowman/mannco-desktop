@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export XDG_RUNTIME_DIR="/tmp/mannco-tty2-greeter-$(id -u)"
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
+export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/config"
+export XDG_STATE_HOME="$XDG_RUNTIME_DIR/state"
+unset WAYLAND_DISPLAY DISPLAY HYPRLAND_INSTANCE_SIGNATURE DBUS_SESSION_BUS_ADDRESS
+export MANNCO_GREETER=1 MANNCO_TTY2=1 MANNCO_KDE_AVAILABLE=0
+export MANNCO_ASSET_DIR=/usr/share/mannco/tf2-local
+export MANNCO_TEAM_DIR=/run/mannco-tty2-teams
+export GREETER_BIN=/usr/local/libexec/mannco-tty2-greeter-client
+export WLR_LOG=error
+exec /usr/bin/dbus-run-session -- /usr/bin/noctalia-greeter-compositor

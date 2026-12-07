@@ -1,0 +1,33 @@
+/* MANN CO. — paper, ink, brass, RED and BLU. */
+@define-color theme_bg_color #242321;
+@define-color theme_fg_color #f1e6ce;
+@define-color theme_base_color #2c2b28;
+@define-color theme_text_color #f1e6ce;
+@define-color theme_selected_bg_color #75564b;
+@define-color theme_selected_fg_color #242321;
+@define-color insensitive_bg_color #3b3935;
+@define-color insensitive_fg_color #bcb4a3;
+@define-color borders #bda378;
+@define-color accent_bg_color #75564b;
+@define-color accent_fg_color #242321;
+@define-color accent_color #75564b;
+@define-color window_bg_color #242321;
+@define-color window_fg_color #f1e6ce;
+@define-color view_bg_color #2c2b28;
+@define-color view_fg_color #f1e6ce;
+@define-color headerbar_bg_color #3b3935;
+@define-color headerbar_fg_color #f1e6ce;
+@define-color card_bg_color #2c2b28;
+@define-color card_fg_color #f1e6ce;
+@define-color popover_bg_color #242321;
+@define-color popover_fg_color #f1e6ce;
+@define-color dialog_bg_color #242321;
+@define-color dialog_fg_color #f1e6ce;
+@define-color error_bg_color #e59786;
+@define-color error_fg_color #242321;
+@define-color warning_bg_color #e5c078;
+@define-color warning_fg_color #242321;
+window, headerbar, popover, dialog { border-radius: 0; }
+headerbar { background-color: @headerbar_bg_color; color: @headerbar_fg_color; }
+button, entry, searchentry { border-radius: 0; }
+:focus { outline-color: #f6d788; }

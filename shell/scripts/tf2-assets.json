@@ -1,0 +1,184 @@
+[
+  {
+    "role": "heading",
+    "source": "resource/tf2build.ttf",
+    "output": "resource/tf2build.ttf"
+  },
+  {
+    "role": "secondary",
+    "source": "resource/tf2secondary.ttf",
+    "output": "resource/tf2secondary.ttf"
+  },
+  {
+    "role": "numerals",
+    "source": "resource/tf2.ttf",
+    "output": "resource/tf2.ttf"
+  },
+  {
+    "role": "buttonclick",
+    "source": "sound/ui/buttonclick.wav",
+    "output": "sound/ui/buttonclick.wav"
+  },
+  {
+    "role": "buttonrollover",
+    "source": "sound/ui/buttonrollover.wav",
+    "output": "sound/ui/buttonrollover.wav"
+  },
+  {
+    "role": "buttonclickrelease",
+    "source": "sound/ui/buttonclickrelease.wav",
+    "output": "sound/ui/buttonclickrelease.wav"
+  },
+  {
+    "role": "2fort",
+    "source": "materials/console/background_2fort_widescreen.vtf",
+    "output": "2fort.png",
+    "aspect": 1.7777777777777777
+  },
+  {
+    "role": "upward",
+    "source": "materials/console/background_upward_widescreen.vtf",
+    "output": "upward.png",
+    "aspect": 1.7777777777777777
+  },
+  {
+    "role": "gravelpit",
+    "source": "materials/console/background_gravelpit_widescreen.vtf",
+    "output": "gravelpit.png",
+    "aspect": 1.7777777777777777
+  },
+  {
+    "role": "mannco",
+    "source": "materials/vgui/mann_co_logo.vtf",
+    "output": "mannco.png",
+    "material": "materials/vgui/mann_co_logo.vmt",
+    "insets": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tint": "#f1e6ce"
+  },
+  {
+    "role": "RED-logo",
+    "source": "materials/hud/team_red.vtf",
+    "output": "RED-logo.png",
+    "material": "materials/hud/team_red.vmt",
+    "insets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "role": "BLU-logo",
+    "source": "materials/hud/team_blue.vtf",
+    "output": "BLU-logo.png",
+    "material": "materials/hud/team_blue.vmt",
+    "insets": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "role": "loadout",
+    "source": "materials/vgui/loadout_rect.vtf",
+    "output": "loadout.png",
+    "material": "materials/vgui/loadout_rect.vmt",
+    "insets": [
+      12,
+      12,
+      12,
+      12
+    ]
+  },
+  {
+    "role": "loadout-selected",
+    "source": "materials/vgui/loadout_rect_red.vtf",
+    "output": "loadout-selected.png",
+    "material": "materials/vgui/loadout_rect_red.vmt",
+    "insets": [
+      12,
+      12,
+      12,
+      12
+    ]
+  },
+  {
+    "role": "loadout-header",
+    "source": "materials/vgui/loadout_header.vtf",
+    "output": "loadout-header.png",
+    "material": "materials/vgui/loadout_header.vmt",
+    "insets": [
+      12,
+      12,
+      12,
+      12
+    ]
+  },
+  {
+    "role": "loadout-round",
+    "source": "materials/vgui/loadout_round_rect.vtf",
+    "output": "loadout-round.png",
+    "material": "materials/vgui/loadout_round_rect.vmt",
+    "insets": [
+      12,
+      12,
+      12,
+      12
+    ]
+  },
+  {
+    "role": "RED-art",
+    "source": "materials/vgui/class_sel_sm_heavy_red.vtf",
+    "output": "RED-art.png"
+  },
+  {
+    "role": "BLU-art",
+    "source": "materials/vgui/class_sel_sm_heavy_blu.vtf",
+    "output": "BLU-art.png"
+  },
+  {
+    "role": "scoreboard",
+    "source": "materials/hud/gradient_empty.vtf",
+    "output": "scoreboard.png",
+    "material": "materials/hud/scoreboard_bg_empty.vmt",
+    "mask": "materials/hud/scoreboard_competitive_bg.vtf",
+    "insets": [
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "role": "RED-scoreboard",
+    "source": "materials/hud/gradient_red.vtf",
+    "output": "RED-scoreboard.png",
+    "material": "materials/hud/scoreboard_bg_empty.vmt",
+    "mask": "materials/hud/scoreboard_competitive_bg.vtf",
+    "insets": [
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "role": "BLU-scoreboard",
+    "source": "materials/hud/gradient_blue.vtf",
+    "output": "BLU-scoreboard.png",
+    "material": "materials/hud/scoreboard_bg_empty.vmt",
+    "mask": "materials/hud/scoreboard_competitive_bg.vtf",
+    "insets": [
+      24,
+      24,
+      24,
+      24
+    ]
+  }
+]

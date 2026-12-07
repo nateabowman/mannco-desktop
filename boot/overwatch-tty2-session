@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export XDG_CONFIG_HOME="$HOME/.config/overwatch-tty2"
+export OVERWATCH_TTY2=1
+export XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_DESKTOP=Hyprland XDG_SESSION_TYPE=wayland
+unset WAYLAND_DISPLAY DISPLAY HYPRLAND_INSTANCE_SIGNATURE DBUS_SESSION_BUS_ADDRESS MANNCO_TTY2 MANNCO_GREETER
+[[ -f "$XDG_CONFIG_HOME/hypr/hyprland.lua" ]] || { echo 'Install the Overwatch tty2 user configuration first.' >&2; exit 1; }
+exec /usr/bin/dbus-run-session -- /usr/bin/start-hyprland

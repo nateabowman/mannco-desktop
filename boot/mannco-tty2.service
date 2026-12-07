@@ -1,0 +1,19 @@
+[Unit]
+Description=Mann Co. Desktop login on tty2
+After=systemd-user-sessions.service plymouth-quit-wait.service getty@tty2.service
+Conflicts=getty@tty2.service
+StartLimitIntervalSec=30
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/greetd --config /etc/greetd/mannco-tty2.toml
+IgnoreSIGPIPE=no
+SendSIGHUP=yes
+TimeoutStopSec=30s
+KeyringMode=shared
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

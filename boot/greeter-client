@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# The greeter compositor exits when its client exits after greetd handoff.
+exec /usr/bin/qs -p /usr/share/mannco/shell/greeter.qml
